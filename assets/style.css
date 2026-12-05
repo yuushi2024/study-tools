@@ -3,6 +3,17 @@
    紙と方眼ノート、日本の文房具のような手触りを目指したデザイン
    ========================================================================== */
 
+/* 見出し用の明朝体（Shippori Mincho / SIL Open Font License 1.1）
+   見出しに出てくる文字だけを同梱したサブセット。外部への通信はしません。 */
+@font-face {
+  font-family: "Shippori Mincho Subset";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/shippori-mincho-600-subset.woff2") format("woff2");
+  unicode-range: U+25, U+30-3a, U+49, U+4f, U+53, U+2212, U+3001-3002, U+300c-300f, U+301c, U+3042, U+3044, U+3046, U+3048, U+304b-304c, U+304f-305c, U+305f-3060, U+3063-306b, U+306e-3074, U+307e, U+3081, U+3088-308b, U+3092-3094, U+3099-309a, U+30a4, U+30a6, U+30ab-30ae, U+30b5-30ba, U+30bf-30c0, U+30c3-30c9, U+30d5-30de, U+30e1, U+30e4, U+30e9, U+30eb-30ec, U+30f3-30f4, U+30fb-30fc, U+4e00, U+4e2d, U+4ed5, U+4f4d, U+4f55, U+4f5c, U+4f7f, U+4f8b, U+5165, U+5177, U+5206-5207, U+529b, U+52c9, U+533a, U+5358, U+544a, U+57fa, U+5909, U+5b57, U+5b9a, U+5c0f, U+5e83, U+5ea6, U+5f37, U+610f, U+6271, U+63a5, U+63db, U+6570, U+6587, U+6599, U+6642, U+6697, U+672b, U+696d, U+6c7a, U+6cd5, U+6ce8, U+6e29, U+7121, U+767b, U+793a, U+7ae0, U+7aef, U+7bb1, U+7de8, U+8868, U+898b, U+899a, U+89a7, U+8a18, U+8a2d, U+8f9e, U+9032, U+9053, U+9332, U+9593, U+96c6, U+982d, U+ff01, U+ff08-ff09, U+ff0b, U+ff0f, U+ff1d, U+ff1f;
+}
+
 :root {
   --paper: #f8f3e7;
   --paper-raised: #fffdf7;
@@ -22,8 +33,8 @@
   --gold: #9a7b3c;
   --shadow: 0 1px 0 rgba(70, 55, 25, .04), 0 10px 24px -18px rgba(70, 55, 25, .45);
   --radius: 4px;
-  --font-serif: "Shippori Mincho", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN",
-    "Noto Serif JP", "Noto Serif CJK JP", "MS PMincho", serif;
+  --font-serif: "Shippori Mincho Subset", "Shippori Mincho", "Yu Mincho", "YuMincho",
+    "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif CJK JP", "MS PMincho", serif;
   --font-sans: "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Noto Sans JP",
     "Noto Sans CJK JP", "Meiryo", system-ui, sans-serif;
   --font-mono: "SFMono-Regular", "Menlo", "Consolas", "BIZ UDGothic", "Noto Sans Mono CJK JP",
@@ -978,7 +989,7 @@ input[type="checkbox"] {
 textarea.editor {
   min-height: 330px;
   font-size: 16px;
-  line-height: 1.9;
+  line-height: 30px;
   padding: 18px;
   background:
     repeating-linear-gradient(transparent 0 29px, rgba(94, 122, 152, .16) 29px 30px),
@@ -1156,6 +1167,16 @@ textarea.editor {
 .unit-row .copy-one {
   font-size: 11px;
   padding: 4px 0;
+  color: var(--ink-faint);
+}
+
+.unit-row .copy-one:hover {
+  color: var(--navy);
+}
+
+.unit-row .copy-one svg {
+  width: 13px;
+  height: 13px;
 }
 
 .convert-side {
@@ -1677,22 +1698,20 @@ details.edit-panel[open] > summary::before {
     display: none;
   }
 
-  .site-nav {
-    width: 100%;
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    gap: 0;
-    padding-bottom: 4px;
-    scrollbar-width: none;
+  .site-header {
+    position: static;
   }
 
-  .site-nav::-webkit-scrollbar {
-    display: none;
+  .site-nav {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 2px 0;
+    padding-bottom: 2px;
   }
 
   .site-nav a {
     font-size: 12.5px;
-    padding: 4px 9px;
+    padding: 4px 8px;
   }
 
   main {
@@ -1727,12 +1746,13 @@ details.edit-panel[open] > summary::before {
   }
 
   .unit-row {
-    grid-template-columns: 84px minmax(0, 1fr) 44px 34px;
+    grid-template-columns: 92px minmax(0, 1fr) 44px 34px;
     gap: 6px;
   }
 
   .unit-row label {
-    font-size: 12.5px;
+    font-size: 12px;
+    line-height: 1.5;
   }
 
   .flashcard-inner {

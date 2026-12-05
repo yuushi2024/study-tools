@@ -246,7 +246,7 @@
   function renderDecks() {
     els.select.innerHTML = state.decks.map(function (d) {
       return '<option value="' + ST.escapeHtml(d.id) + '"' + (d.id === state.currentDeckId ? ' selected' : '') + '>' +
-        ST.escapeHtml(d.name) + '（' + d.cards.length + '）</option>';
+        ST.escapeHtml(d.name) + '｜' + d.cards.length + '枚</option>';
     }).join('');
 
     els.deckList.innerHTML = state.decks.map(function (d) {
@@ -299,6 +299,10 @@
       ST.toast('1周おわりました');
     }
     renderSession();
+    // キーボードで続けてめくれるように、次のカードへフォーカスを移す
+    if (!session.finished) {
+      try { els.flashcard.focus({ preventScroll: true }); } catch (e) { els.flashcard.focus(); }
+    }
   }
 
   function selectDeck(id) {

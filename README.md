@@ -31,7 +31,10 @@
 │   ├── counter.js
 │   ├── convert.js
 │   ├── cards.js
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── fonts/
+│       ├── shippori-mincho-600-subset.woff2  # 見出し用の明朝体（サブセット）
+│       └── OFL.txt                            # 上記フォントのライセンス
 ├── robots.txt
 ├── sitemap.xml
 └── README.md
@@ -65,10 +68,12 @@ python3 -m http.server 8000
 ## 設計メモ
 
 - 外部への通信はゼロです。CDN・Webフォント・解析タグ・広告は使っていません。
+- 見出しの明朝体は「Shippori Mincho」の見出し用サブセット（約33KB）を同梱しています（SIL Open Font License 1.1、`assets/fonts/OFL.txt`）。
 - 入力内容は `localStorage` にだけ保存します（キーは `study-tools:*`）。
 - デザインは、日本の文房具・方眼ノート・紙とインクを意識したオフホワイト＋紺・深緑・朱色の配色です。
 - スマートフォン（幅360px程度）とChromebook（横長）の両方で使えるようにしています。
 
 ## ライセンス
 
-個人利用のためのリポジトリです。ライセンスは設定していません。
+- コード: 個人利用のためのリポジトリです。ライセンスは設定していません。
+- `assets/fonts/shippori-mincho-600-subset.woff2`: SIL Open Font License 1.1（`assets/fonts/OFL.txt`）。
