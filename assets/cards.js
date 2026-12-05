@@ -241,6 +241,7 @@
     els.front.textContent = card ? card.front : '';
     els.back.textContent = card ? card.back : '';
     els.flashcard.classList.toggle('is-flipped', session.flipped);
+    syncFaceA11y();
   }
 
   function renderDecks() {
@@ -282,10 +283,18 @@
   }
 
   /* ------------------------------------------------------------ 操作 */
+  function syncFaceA11y() {
+    var front = els.flashcard.querySelector('.card-face.front');
+    var back = els.flashcard.querySelector('.card-face.back');
+    if (front) front.setAttribute('aria-hidden', session.flipped ? 'true' : 'false');
+    if (back) back.setAttribute('aria-hidden', session.flipped ? 'false' : 'true');
+  }
+
   function flip() {
     if (session.finished || !session.queue.length) return;
     session.flipped = !session.flipped;
     els.flashcard.classList.toggle('is-flipped', session.flipped);
+    syncFaceA11y();
   }
 
   function sortCard(isKnown) {
