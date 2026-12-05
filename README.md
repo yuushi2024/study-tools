@@ -2,7 +2,7 @@
 
 学習・作業用のシンプルなWebツール集です。HTML / CSS / JavaScript だけで動く静的サイトで、ビルドは不要です。
 
-公開ページ: <https://yuushi2024.github.io/study-tools/>
+公開ページ: <https://tkit.fyi/>
 
 ## 収録しているツール
 

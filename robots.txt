@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yuushi2024.github.io/study-tools/sitemap.xml
+Sitemap: https://tkit.fyi/sitemap.xml
