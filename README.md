@@ -2,7 +2,17 @@
 
 学習・作業用のシンプルなWebツール集です。HTML / CSS / JavaScript だけで動く静的サイトで、ビルドは不要です。
 
-公開ページ: <https://tkit.fyi/>
+**▶ 公開ページ: <https://tkit.fyi/>**
+
+| ツール | ページ |
+| --- | --- |
+| 🗂 トップページ | <https://tkit.fyi/> |
+| ⏱ 勉強タイマー（ポモドーロ／タイマー／ストップウォッチ） | <https://tkit.fyi/timer> |
+| 🔢 文字数カウント（原稿用紙換算つき） | <https://tkit.fyi/counter> |
+| 📐 単位・進数変換 | <https://tkit.fyi/convert> |
+| 🃏 暗記カード（フラッシュカード） | <https://tkit.fyi/cards> |
+
+登録なし・広告なし・外部への送信なし。入力した内容はブラウザの `localStorage` にだけ保存されます。
 
 ## 収録しているツール
 
@@ -24,6 +34,10 @@
 ├── convert.html
 ├── cards.html
 ├── 404.html
+├── favicon.ico            # 16 / 32 / 48 / 64px を収録したアイコン
+├── icon-192.png           # Android・Google検索用（192x192）
+├── apple-touch-icon.png   # iOS ホーム画面用（180x180、角丸はiOS側で付く）
+├── og-image.png           # SNS・リンクプレビュー用のOGP画像（1200x630）
 ├── assets/
 │   ├── style.css      # 共通デザイン（紙と方眼ノートの質感）
 │   ├── common.js      # 共通処理（localStorage、タブ、コピー、トースト）
@@ -31,7 +45,7 @@
 │   ├── counter.js
 │   ├── convert.js
 │   ├── cards.js
-│   ├── favicon.svg
+│   ├── favicon.svg    # ブラウザ用のベクターアイコン
 │   └── fonts/
 │       ├── shippori-mincho-600-subset.woff2  # 見出し用の明朝体（サブセット）
 │       └── OFL.txt                            # 上記フォントのライセンス
@@ -51,19 +65,28 @@ python3 -m http.server 8000
 
 ## 公開
 
-### GitHub Pages
-
-1. リポジトリの Settings → Pages
-2. Source: `Deploy from a branch`、Branch: `main` / `(root)`
-3. `https://yuushi2024.github.io/study-tools/` で公開
-
-※ `sitemap.xml` と `robots.txt` はこのURLを前提にしています。別のURLで公開する場合は書き換えてください。
+公開URLは <https://tkit.fyi/> です（Cloudflare Pages が `main` への push で自動デプロイ）。
 
 ### Cloudflare Pages
 
 - Framework preset: `None`
 - Build command: なし
 - Build output directory: `/`（リポジトリ直下）
+- カスタムドメイン: `tkit.fyi`
+
+### GitHub Pages（予備）
+
+1. リポジトリの Settings → Pages
+2. Source: `Deploy from a branch`、Branch: `main` / `(root)`
+3. `https://yuushi2024.github.io/study-tools/` で公開
+
+※ `sitemap.xml`・`robots.txt`・`canonical`・`og:url` は `https://tkit.fyi/` を前提にしています。別のURLで公開する場合は書き換えてください。
+
+## アイコンとOGP
+
+- `favicon.ico` は16・32・48・64pxの4サイズ入り。16/32pxはつぶれにくいようゴシック寄りの太さで、48px以上はサイトの見出しと同じ Shippori Mincho で「学」を描いています。
+- `assets/favicon.svg` は `<link rel="icon" type="image/svg+xml">` 用のベクター版。
+- OGP画像 `og-image.png`（1200x630）は、サイトの紙・方眼ノート・朱色の意匠と「今日のメモ」の付箋をそのまま絵にしたものです。`og:image` と `twitter:card=summary_large_image` は全ページに入れています。
 
 ## 設計メモ
 
