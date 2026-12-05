@@ -768,10 +768,13 @@ input[type="checkbox"] {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 260px;
   gap: 26px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .timer-face {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, .5), transparent 40%),
     var(--paper-raised);
