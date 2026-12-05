@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>勉強タイマー（ポモドーロ・ストップウォッチ）｜まなびの道具箱</title>
+<meta name="description" content="ポモドーロ・タイマー・ストップウォッチがひとつになった勉強用タイマーです。25分集中・5分休憩のリズムをやさしいチャイムで知らせ、今日の集中セット数を記録します。登録不要・データは端末内のみ。">
+<meta name="theme-color" content="#f8f3e7">
+<link rel="canonical" href="https://yuushi2024.github.io/study-tools/timer.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="まなびの道具箱">
+<meta property="og:title" content="勉強タイマー（ポモドーロ・ストップウォッチ）｜まなびの道具箱">
+<meta property="og:description" content="25分集中・5分休憩のポモドーロと、ふつうのタイマー、ストップウォッチ。終了はやさしいチャイムでお知らせします。">
+<meta property="og:url" content="https://yuushi2024.github.io/study-tools/timer.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">学</span>
+      <span class="brand-text">
+        <span class="brand-name">まなびの道具箱</span>
+        <span class="brand-sub">学習・作業用のシンプルなWebツール</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="ツール一覧">
+      <a href="index.html">ホーム</a>
+      <a href="timer.html">勉強タイマー</a>
+      <a href="counter.html">文字数カウント</a>
+      <a href="convert.html">単位・進数変換</a>
+      <a href="cards.html">暗記カード</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <p class="eyebrow">01 — 勉強タイマー</p>
+    <h1>時間を区切って、集中する。</h1>
+    <p class="lead">25分集中して5分休む「ポモドーロ」、好きな長さのタイマー、経過をはかるストップウォッチ。終わりはやさしいチャイムで知らせます。</p>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="タイマーの種類">
+    <button class="tab" role="tab" id="tab-pomodoro" data-tab="pomodoro" aria-controls="panel-pomodoro" aria-selected="true">ポモドーロ</button>
+    <button class="tab" role="tab" id="tab-timer" data-tab="timer" aria-controls="panel-timer" aria-selected="false" tabindex="-1">タイマー</button>
+    <button class="tab" role="tab" id="tab-stopwatch" data-tab="stopwatch" aria-controls="panel-stopwatch" aria-selected="false" tabindex="-1">ストップウォッチ</button>
+  </div>
+
+  <!-- ポモドーロ -->
+  <section class="panel" id="panel-pomodoro" role="tabpanel" data-panel="pomodoro" aria-labelledby="tab-pomodoro">
+    <div class="timer-stage">
+      <div class="timer-face">
+        <div class="phase-label" id="pomo-phase">集中</div>
+        <div class="time-display" id="pomo-time" role="timer" aria-live="off">25:00</div>
+        <div class="timer-meter" id="pomo-meter"><span></span></div>
+        <div class="timer-meta">
+          <span id="pomo-set-label">1セット目</span>
+          <span id="pomo-total">25分</span>
+        </div>
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="pomo-toggle" type="button">開始</button>
+          <button class="btn" id="pomo-reset" type="button">リセット</button>
+          <button class="btn" id="pomo-skip" type="button">次へ</button>
+        </div>
+        <p class="mode-note" id="pomo-note">集中 → 休憩 をくり返し、決めたセット数ごとに長い休憩が入ります。</p>
+      </div>
+
+      <div class="timer-settings">
+        <h2 class="settings-title">設定</h2>
+        <div class="setting-row">
+          <label for="pomo-focus">集中（分）</label>
+          <input id="pomo-focus" type="number" min="1" max="180" step="1" value="25" inputmode="numeric">
+        </div>
+        <div class="setting-row">
+          <label for="pomo-break">休憩（分）</label>
+          <input id="pomo-break" type="number" min="1" max="60" step="1" value="5" inputmode="numeric">
+        </div>
+        <div class="setting-row">
+          <label for="pomo-long">長い休憩（分）</label>
+          <input id="pomo-long" type="number" min="1" max="120" step="1" value="15" inputmode="numeric">
+        </div>
+        <div class="setting-row">
+          <label for="pomo-every">長休憩まで（セット）</label>
+          <input id="pomo-every" type="number" min="2" max="12" step="1" value="4" inputmode="numeric">
+        </div>
+        <label class="check" style="margin-top:4px;">
+          <input type="checkbox" id="pomo-auto" checked> 自動で次へ進む
+        </label>
+        <div class="today-stats">
+          <div class="stat">
+            <div class="stat-value" id="stat-sets">0</div>
+            <div class="stat-label">今日のセット</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="stat-minutes">0</div>
+            <div class="stat-label">今日の集中（分）</div>
+          </div>
+        </div>
+        <label class="chime-toggle">
+          <input type="checkbox" id="chime-on" checked> 終了チャイムを鳴らす
+        </label>
+        <p class="mode-note">設定はこの端末に保存されます。タイマーが止まっているときは、変更がすぐに反映されます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- タイマー -->
+  <section class="panel" id="panel-timer" role="tabpanel" data-panel="timer" aria-labelledby="tab-timer" hidden>
+    <div class="timer-stage">
+      <div class="timer-face">
+        <div class="phase-label" id="timer-label">タイマー</div>
+        <div class="time-display" id="timer-time" role="timer" aria-live="off">25:00</div>
+        <div class="timer-meter" id="timer-meter"><span></span></div>
+        <div class="timer-meta">
+          <span id="timer-state">停止中</span>
+          <span id="timer-total-label">25分</span>
+        </div>
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="timer-toggle" type="button">開始</button>
+          <button class="btn" id="timer-reset" type="button">リセット</button>
+        </div>
+        <p class="mode-note">決めた時間が来たらチャイムでお知らせします。0分0秒からはスタートできません。</p>
+      </div>
+
+      <div class="timer-settings">
+        <h2 class="settings-title">時間を決める</h2>
+        <div class="setting-row">
+          <label for="timer-min">分</label>
+          <input id="timer-min" type="number" min="0" max="180" step="1" value="25" inputmode="numeric">
+        </div>
+        <div class="setting-row">
+          <label for="timer-sec">秒</label>
+          <input id="timer-sec" type="number" min="0" max="59" step="1" value="0" inputmode="numeric">
+        </div>
+        <p class="settings-title" style="margin-top:18px;">よく使う長さ</p>
+        <div class="example-list" id="timer-presets">
+          <button class="chip" type="button" data-min="3">3分</button>
+          <button class="chip" type="button" data-min="5">5分</button>
+          <button class="chip" type="button" data-min="10">10分</button>
+          <button class="chip" type="button" data-min="15">15分</button>
+          <button class="chip" type="button" data-min="25">25分</button>
+          <button class="chip" type="button" data-min="45">45分</button>
+          <button class="chip" type="button" data-min="60">60分</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ストップウォッチ -->
+  <section class="panel" id="panel-stopwatch" role="tabpanel" data-panel="stopwatch" aria-labelledby="tab-stopwatch" hidden>
+    <div class="timer-stage">
+      <div class="timer-face">
+        <div class="phase-label" id="sw-label">ストップウォッチ</div>
+        <div class="time-display" id="sw-time" role="timer" aria-live="off">0:00.00</div>
+        <div class="timer-meta">
+          <span id="sw-state">停止中</span>
+          <span id="sw-lap-count">ラップ 0</span>
+        </div>
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="sw-toggle" type="button">スタート</button>
+          <button class="btn" id="sw-lap" type="button" disabled>ラップ</button>
+          <button class="btn" id="sw-reset" type="button">リセット</button>
+        </div>
+        <p class="mode-note">0.01秒まで表示します。ページを閉じると計測は終了します。</p>
+      </div>
+
+      <div class="timer-settings">
+        <h2 class="settings-title">ラップ</h2>
+        <p class="mode-note" style="margin-top:0;">経過の区切りを記録します。ラップは計測中でも止めていても取れます。</p>
+        <ol class="lap-list" id="lap-list"></ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="tool-footnote">
+    <p>チャイムはWeb Audio APIでその場で合成しています。音が出ないときは、端末の音量とマナーモードを確認してください。</p>
+    <p>集中した時間の記録は、このブラウザの今日の分だけを保存します（30日分を超えた古い記録は自動で消えます）。</p>
+  </div>
+  <p class="sr-only" id="timer-live" aria-live="polite"></p>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>まなびの道具箱 — 学習・作業用のシンプルなWebツール集。<br>入力した内容はブラウザの中だけに保存され、外部へ送信されません。</p>
+    <nav class="footer-links" aria-label="フッター">
+      <a href="index.html#about">このサイトについて</a>
+      <a href="index.html#privacy">データの扱い</a>
+      <a href="index.html#tools">ツール一覧</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script src="assets/timer.js"></script>
+</body>
+</html>

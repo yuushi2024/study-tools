@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文字数カウント（原稿用紙換算）｜まなびの道具箱</title>
+<meta name="description" content="文章の文字数をリアルタイムで数えるツールです。空白を除いた字数、行数、段落数、英単語数、バイト数、読了時間に加えて、400字詰め原稿用紙で何枚分かを進捗バー付きで表示します。入力は自動保存。">
+<meta name="theme-color" content="#f8f3e7">
+<link rel="canonical" href="https://yuushi2024.github.io/study-tools/counter.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="まなびの道具箱">
+<meta property="og:title" content="文字数カウント（原稿用紙換算）｜まなびの道具箱">
+<meta property="og:description" content="文字数・行数・段落数・読了時間と、400字詰め原稿用紙で何枚分かをその場で表示。入力は自動保存されます。">
+<meta property="og:url" content="https://yuushi2024.github.io/study-tools/counter.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">学</span>
+      <span class="brand-text">
+        <span class="brand-name">まなびの道具箱</span>
+        <span class="brand-sub">学習・作業用のシンプルなWebツール</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="ツール一覧">
+      <a href="index.html">ホーム</a>
+      <a href="timer.html">勉強タイマー</a>
+      <a href="counter.html">文字数カウント</a>
+      <a href="convert.html">単位・進数変換</a>
+      <a href="cards.html">暗記カード</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <p class="eyebrow">02 — 文字数カウント</p>
+    <h1>あと何字？ を、すぐに。</h1>
+    <p class="lead">作文・レポート・自己紹介文の文字数をその場で数えます。400字詰め原稿用紙で何枚分かを進捗バーで見ながら書けます。</p>
+  </div>
+
+  <div class="counter-layout">
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="mark-head">文章を入力</h2>
+        <span class="hint">入力は自動で保存されます</span>
+      </div>
+      <div class="editor-wrap">
+        <label class="sr-only" for="text">文字数を数える文章</label>
+        <textarea id="text" class="editor" spellcheck="false" placeholder="ここに文章を入力すると、文字数や原稿用紙の枚数がその場で表示されます。&#10;&#10;入力した内容はこのブラウザの中だけに保存され、どこにも送信されません。"></textarea>
+      </div>
+      <div class="editor-foot">
+        <button class="btn btn-small" type="button" id="copy">コピー</button>
+        <button class="btn btn-small" type="button" id="clear">クリア</button>
+        <span class="saved" id="saved">—</span>
+      </div>
+    </section>
+
+    <aside aria-label="集計結果">
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="mark-head">文字数</h2>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <span class="k">総文字数</span>
+            <span class="v" id="stat-total">0</span>
+          </div>
+          <div class="stat-cell">
+            <span class="k">空白・改行を除く</span>
+            <span class="v" id="stat-nospace">0</span>
+          </div>
+          <div class="stat-cell">
+            <span class="k">行数</span>
+            <span class="v" id="stat-lines">0</span>
+          </div>
+          <div class="stat-cell">
+            <span class="k">段落数<small>（空行区切り）</small></span>
+            <span class="v" id="stat-paras">0</span>
+          </div>
+          <div class="stat-cell">
+            <span class="k">英単語数</span>
+            <span class="v" id="stat-words">0</span>
+          </div>
+          <div class="stat-cell">
+            <span class="k">バイト数<small>（UTF-8）</small></span>
+            <span class="v" id="stat-bytes">0</span>
+          </div>
+        </div>
+
+        <div class="genko-box">
+          <p class="genko-title">400字詰め原稿用紙なら</p>
+          <p class="genko-main">
+            <span id="genko-sheets">0</span><span class="unit">枚と</span><span id="genko-chars">0</span><span class="unit">字</span>
+          </p>
+          <p class="genko-sub" id="genko-sub">あと400字で1枚分です。</p>
+          <div class="meter" aria-hidden="true"><span id="genko-bar"></span></div>
+          <p class="genko-note" id="genko-detail">改行と空白を除いた字数で計算しています。</p>
+        </div>
+
+        <p class="genko-note">読了時間の目安：<strong id="read-time">0秒</strong><br>（1分に約500字として計算）</p>
+      </section>
+    </aside>
+  </div>
+
+  <div class="tool-footnote">
+    <p><strong>原稿用紙の数え方について：</strong>上の「◯枚と◯字」は、空白と改行を除いた字数を400で割った単純な目安です。下の小さな注記では、20字×20行の原稿用紙に書き写したときのように、段落の頭を1マス下げ、行の余りを詰めて数えた場合の行数も表示しています。作文や小論文の枚数は、こちらのほうが実物に近くなります。</p>
+    <p><strong>保存について：</strong>入力した文章は、このブラウザのlocalStorageにだけ保存されます。共有のパソコンでは、使い終わったら「クリア」を押してください。</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>まなびの道具箱 — 学習・作業用のシンプルなWebツール集。<br>入力した内容はブラウザの中だけに保存され、外部へ送信されません。</p>
+    <nav class="footer-links" aria-label="フッター">
+      <a href="index.html#about">このサイトについて</a>
+      <a href="index.html#privacy">データの扱い</a>
+      <a href="index.html#tools">ツール一覧</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script src="assets/counter.js"></script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>単位変換・進数変換（長さ・重さ・データ容量・温度）｜まなびの道具箱</title>
+<meta name="description" content="長さ・重さ・データ容量・温度の単位を、入力するそばから双方向に変換します。2進数・8進数・10進数・16進数の相互変換や、1000進（KB）と1024進（KiB）の違いも確認できます。登録不要。">
+<meta name="theme-color" content="#f8f3e7">
+<link rel="canonical" href="https://yuushi2024.github.io/study-tools/convert.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="まなびの道具箱">
+<meta property="og:title" content="単位変換・進数変換｜まなびの道具箱">
+<meta property="og:description" content="長さ・重さ・データ容量・温度の単位変換と、2進数・8進数・10進数・16進数の相互変換。1000進と1024進の違いも並べて確認できます。">
+<meta property="og:url" content="https://yuushi2024.github.io/study-tools/convert.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">学</span>
+      <span class="brand-text">
+        <span class="brand-name">まなびの道具箱</span>
+        <span class="brand-sub">学習・作業用のシンプルなWebツール</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="ツール一覧">
+      <a href="index.html">ホーム</a>
+      <a href="timer.html">勉強タイマー</a>
+      <a href="counter.html">文字数カウント</a>
+      <a href="convert.html">単位・進数変換</a>
+      <a href="cards.html">暗記カード</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <p class="eyebrow">03 — 単位・進数変換</p>
+    <h1>単位をまたいで、すっと変換。</h1>
+    <p class="lead">どれか1つの欄に入力すると、ほかの単位がすぐに変わります。長さ・重さ・データ容量・温度、そして2進数から16進数までの変換をまとめました。</p>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="変換の種類">
+    <button class="tab" role="tab" id="tab-length" data-tab="length" aria-controls="panel-length" aria-selected="true">長さ</button>
+    <button class="tab" role="tab" id="tab-weight" data-tab="weight" aria-controls="panel-weight" aria-selected="false" tabindex="-1">重さ</button>
+    <button class="tab" role="tab" id="tab-data" data-tab="data" aria-controls="panel-data" aria-selected="false" tabindex="-1">データ容量</button>
+    <button class="tab" role="tab" id="tab-temp" data-tab="temp" aria-controls="panel-temp" aria-selected="false" tabindex="-1">温度</button>
+    <button class="tab" role="tab" id="tab-base" data-tab="base" aria-controls="panel-base" aria-selected="false" tabindex="-1">進数</button>
+  </div>
+
+  <!-- 長さ -->
+  <section class="panel" id="panel-length" role="tabpanel" data-panel="length" aria-labelledby="tab-length">
+    <div class="convert-layout">
+      <div>
+        <div class="unit-group">
+          <h2 class="unit-group-title">メートル法</h2>
+          <div class="unit-row">
+            <label for="len-mm">ミリメートル</label>
+            <input id="len-mm" type="text" inputmode="decimal" autocomplete="off" data-conv="length" data-factor="0.001">
+            <span class="unit-symbol">mm</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="len-mm" aria-label="ミリメートルの値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="len-cm">センチメートル</label>
+            <input id="len-cm" type="text" inputmode="decimal" autocomplete="off" data-conv="length" data-factor="0.01">
+            <span class="unit-symbol">cm</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="len-cm" aria-label="センチメートルの値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="len-m">メートル</label>
+            <input id="len-m" type="text" inputmode="decimal" autocomplete="off" data-conv="length" data-factor="1">
+            <span class="unit-symbol">m</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="len-m" aria-label="メートルの値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="len-km">キロメートル</label>
+            <input id="len-km" type="text" inputmode="decimal" autocomplete="off" data-conv="length" data-factor="1000">
+            <span class="unit-symbol">km</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="len-km" aria-label="キロメートルの値をコピー" title="コピー">⧉</button>
+          </div>
+        </div>
+        <div class="unit-group">
+          <h2 class="unit-group-title">ヤード・ポンド法</h2>
+          <div class="unit-row">
+            <label for="len-inch">インチ</label>
+            <input id="len-inch" type="text" inputmode="decimal" autocomplete="off" data-conv="length" data-factor="0.0254">
+            <span class="unit-symbol">inch</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="len-inch" aria-label="インチの値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="len-ft">フィート</label>
+            <input id="len-ft" type="text" inputmode="decimal" autocomplete="off" data-conv="length" data-factor="0.3048">
+            <span class="unit-symbol">ft</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="len-ft" aria-label="フィートの値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="len-yd">ヤード</label>
+            <input id="len-yd" type="text" inputmode="decimal" autocomplete="off" data-conv="length" data-factor="0.9144">
+            <span class="unit-symbol">yd</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="len-yd" aria-label="ヤードの値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="len-mile">マイル</label>
+            <input id="len-mile" type="text" inputmode="decimal" autocomplete="off" data-conv="length" data-factor="1609.344">
+            <span class="unit-symbol">mile</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="len-mile" aria-label="マイルの値をコピー" title="コピー">⧉</button>
+          </div>
+        </div>
+        <p class="error-text" id="err-length"></p>
+      </div>
+
+      <aside class="convert-side">
+        <h2 class="settings-title">よく使う例</h2>
+        <div class="example-list">
+          <button class="chip" type="button" data-set="len-inch" data-value="1">1インチ</button>
+          <button class="chip" type="button" data-set="len-ft" data-value="1">1フィート</button>
+          <button class="chip" type="button" data-set="len-mile" data-value="1">1マイル</button>
+          <button class="chip" type="button" data-set="len-mm" data-value="210">A4の短辺 210mm</button>
+        </div>
+        <button class="btn btn-small" type="button" data-copy-group="length">結果をまとめてコピー</button>
+        <p class="convert-note" style="margin-top:16px;">
+          1インチ = 2.54 cm（国際インチ）。1フィート = 12インチ、1ヤード = 3フィート、1マイル = 1,760ヤードです。
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 重さ -->
+  <section class="panel" id="panel-weight" role="tabpanel" data-panel="weight" aria-labelledby="tab-weight" hidden>
+    <div class="convert-layout">
+      <div>
+        <div class="unit-group">
+          <h2 class="unit-group-title">メートル法</h2>
+          <div class="unit-row">
+            <label for="w-mg">ミリグラム</label>
+            <input id="w-mg" type="text" inputmode="decimal" autocomplete="off" data-conv="weight" data-factor="0.001">
+            <span class="unit-symbol">mg</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="w-mg" aria-label="ミリグラムの値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="w-g">グラム</label>
+            <input id="w-g" type="text" inputmode="decimal" autocomplete="off" data-conv="weight" data-factor="1">
+            <span class="unit-symbol">g</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="w-g" aria-label="グラムの値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="w-kg">キログラム</label>
+            <input id="w-kg" type="text" inputmode="decimal" autocomplete="off" data-conv="weight" data-factor="1000">
+            <span class="unit-symbol">kg</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="w-kg" aria-label="キログラムの値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="w-t">トン</label>
+            <input id="w-t" type="text" inputmode="decimal" autocomplete="off" data-conv="weight" data-factor="1000000">
+            <span class="unit-symbol">t</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="w-t" aria-label="トンの値をコピー" title="コピー">⧉</button>
+          </div>
+        </div>
+        <div class="unit-group">
+          <h2 class="unit-group-title">ヤード・ポンド法</h2>
+          <div class="unit-row">
+            <label for="w-oz">オンス</label>
+            <input id="w-oz" type="text" inputmode="decimal" autocomplete="off" data-conv="weight" data-factor="28.349523125">
+            <span class="unit-symbol">oz</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="w-oz" aria-label="オンスの値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="w-lb">ポンド</label>
+            <input id="w-lb" type="text" inputmode="decimal" autocomplete="off" data-conv="weight" data-factor="453.59237">
+            <span class="unit-symbol">lb</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="w-lb" aria-label="ポンドの値をコピー" title="コピー">⧉</button>
+          </div>
+        </div>
+        <p class="error-text" id="err-weight"></p>
+      </div>
+
+      <aside class="convert-side">
+        <h2 class="settings-title">よく使う例</h2>
+        <div class="example-list">
+          <button class="chip" type="button" data-set="w-lb" data-value="1">1ポンド</button>
+          <button class="chip" type="button" data-set="w-oz" data-value="1">1オンス</button>
+          <button class="chip" type="button" data-set="w-g" data-value="150">お米1合 150g</button>
+        </div>
+        <button class="btn btn-small" type="button" data-copy-group="weight">結果をまとめてコピー</button>
+        <p class="convert-note" style="margin-top:16px;">
+          1オンス = 28.349523125 g、1ポンド = 16オンス = 453.59237 g（常衡）。1トン = 1,000 kg です。
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- データ容量 -->
+  <section class="panel" id="panel-data" role="tabpanel" data-panel="data" aria-labelledby="tab-data" hidden>
+    <div class="convert-layout">
+      <div>
+        <div class="unit-group">
+          <h2 class="unit-group-title">1000進（SI単位・ストレージの表示）</h2>
+          <div class="unit-row">
+            <label for="d-b">バイト</label>
+            <input id="d-b" type="text" inputmode="decimal" autocomplete="off" data-conv="data" data-factor="1">
+            <span class="unit-symbol">B</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="d-b" aria-label="バイトの値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="d-kb">キロバイト</label>
+            <input id="d-kb" type="text" inputmode="decimal" autocomplete="off" data-conv="data" data-factor="1000">
+            <span class="unit-symbol">KB</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="d-kb" aria-label="キロバイトの値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="d-mb">メガバイト</label>
+            <input id="d-mb" type="text" inputmode="decimal" autocomplete="off" data-conv="data" data-factor="1000000">
+            <span class="unit-symbol">MB</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="d-mb" aria-label="メガバイトの値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="d-gb">ギガバイト</label>
+            <input id="d-gb" type="text" inputmode="decimal" autocomplete="off" data-conv="data" data-factor="1000000000">
+            <span class="unit-symbol">GB</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="d-gb" aria-label="ギガバイトの値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="d-tb">テラバイト</label>
+            <input id="d-tb" type="text" inputmode="decimal" autocomplete="off" data-conv="data" data-factor="1000000000000">
+            <span class="unit-symbol">TB</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="d-tb" aria-label="テラバイトの値をコピー" title="コピー">⧉</button>
+          </div>
+        </div>
+        <div class="unit-group">
+          <h2 class="unit-group-title">1024進（2進接頭辞・OSの表示）</h2>
+          <div class="unit-row">
+            <label for="d-kib">キビバイト</label>
+            <input id="d-kib" type="text" inputmode="decimal" autocomplete="off" data-conv="data" data-factor="1024">
+            <span class="unit-symbol">KiB</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="d-kib" aria-label="キビバイトの値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="d-mib">メビバイト</label>
+            <input id="d-mib" type="text" inputmode="decimal" autocomplete="off" data-conv="data" data-factor="1048576">
+            <span class="unit-symbol">MiB</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="d-mib" aria-label="メビバイトの値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="d-gib">ギビバイト</label>
+            <input id="d-gib" type="text" inputmode="decimal" autocomplete="off" data-conv="data" data-factor="1073741824">
+            <span class="unit-symbol">GiB</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="d-gib" aria-label="ギビバイトの値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="d-tib">テビバイト</label>
+            <input id="d-tib" type="text" inputmode="decimal" autocomplete="off" data-conv="data" data-factor="1099511627776">
+            <span class="unit-symbol">TiB</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="d-tib" aria-label="テビバイトの値をコピー" title="コピー">⧉</button>
+          </div>
+        </div>
+        <p class="error-text" id="err-data"></p>
+      </div>
+
+      <aside class="convert-side">
+        <h2 class="settings-title">よく使う例</h2>
+        <div class="example-list">
+          <button class="chip" type="button" data-set="d-gb" data-value="4.7">DVD 4.7GB</button>
+          <button class="chip" type="button" data-set="d-mb" data-value="5">写真 5MB</button>
+          <button class="chip" type="button" data-set="d-tb" data-value="1">1TB</button>
+        </div>
+        <button class="btn btn-small" type="button" data-copy-group="data">結果をまとめてコピー</button>
+        <p class="convert-note" style="margin-top:16px;">
+          <strong>1000進と1024進：</strong>1 KB = 1,000 B、1 KiB = 1,024 B です。ハードディスクやUSBメモリは1000進、Windowsの容量表示は1024進で数えることが多いため、500 GBの記憶装置が「約465 GB」と表示されることがあります。
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 温度 -->
+  <section class="panel" id="panel-temp" role="tabpanel" data-panel="temp" aria-labelledby="tab-temp" hidden>
+    <div class="convert-layout">
+      <div>
+        <div class="unit-group">
+          <h2 class="unit-group-title">温度の単位</h2>
+          <div class="unit-row">
+            <label for="t-c">摂氏</label>
+            <input id="t-c" type="text" inputmode="decimal" autocomplete="off" data-conv="temp" data-temp="c">
+            <span class="unit-symbol">℃</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="t-c" aria-label="摂氏の値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="t-f">華氏</label>
+            <input id="t-f" type="text" inputmode="decimal" autocomplete="off" data-conv="temp" data-temp="f">
+            <span class="unit-symbol">℉</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="t-f" aria-label="華氏の値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="t-k">ケルビン</label>
+            <input id="t-k" type="text" inputmode="decimal" autocomplete="off" data-conv="temp" data-temp="k">
+            <span class="unit-symbol">K</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="t-k" aria-label="ケルビンの値をコピー" title="コピー">⧉</button>
+          </div>
+        </div>
+        <p class="error-text" id="err-temp"></p>
+      </div>
+
+      <aside class="convert-side">
+        <h2 class="settings-title">よく使う例</h2>
+        <div class="example-list">
+          <button class="chip" type="button" data-set="t-c" data-value="36.5">体温 36.5℃</button>
+          <button class="chip" type="button" data-set="t-c" data-value="20">室温 20℃</button>
+          <button class="chip" type="button" data-set="t-f" data-value="98.6">98.6℉</button>
+        </div>
+        <button class="btn btn-small" type="button" data-copy-group="temp">結果をまとめてコピー</button>
+        <p class="convert-note" style="margin-top:16px;">
+          摂氏 0℃ = 華氏 32℉ = 273.15 K。絶対零度は -273.15℃ = 0 K です。ケルビンは「度」を付けずに読みます。
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 進数 -->
+  <section class="panel" id="panel-base" role="tabpanel" data-panel="base" aria-labelledby="tab-base" hidden>
+    <div class="convert-layout">
+      <div>
+        <div class="unit-group">
+          <h2 class="unit-group-title">基数をえらんで入力</h2>
+          <div class="unit-row">
+            <label for="b-2">2進数</label>
+            <input id="b-2" type="text" inputmode="text" autocomplete="off" spellcheck="false" data-conv="base" data-base="2" placeholder="1010">
+            <span class="unit-symbol">bin</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="b-2" aria-label="2進数の値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="b-8">8進数</label>
+            <input id="b-8" type="text" inputmode="text" autocomplete="off" spellcheck="false" data-conv="base" data-base="8" placeholder="12">
+            <span class="unit-symbol">oct</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="b-8" aria-label="8進数の値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="b-10">10進数</label>
+            <input id="b-10" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-conv="base" data-base="10" placeholder="10">
+            <span class="unit-symbol">dec</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="b-10" aria-label="10進数の値をコピー" title="コピー">⧉</button>
+          </div>
+          <div class="unit-row">
+            <label for="b-16">16進数</label>
+            <input id="b-16" type="text" inputmode="text" autocomplete="off" spellcheck="false" data-conv="base" data-base="16" placeholder="A">
+            <span class="unit-symbol">hex</span>
+            <button class="btn btn-small copy-one" type="button" data-copy="b-16" aria-label="16進数の値をコピー" title="コピー">⧉</button>
+          </div>
+        </div>
+        <p class="error-text" id="err-base"></p>
+        <p class="base-out" id="base-out">0 を入力すると、4つの基数がすべて 0 になります。</p>
+      </div>
+
+      <aside class="convert-side">
+        <h2 class="settings-title">よく使う例</h2>
+        <div class="example-list">
+          <button class="chip" type="button" data-set="b-10" data-value="255">255</button>
+          <button class="chip" type="button" data-set="b-16" data-value="FF">FF</button>
+          <button class="chip" type="button" data-set="b-2" data-value="11111111">1111 1111</button>
+          <button class="chip" type="button" data-set="b-10" data-value="1024">1024</button>
+        </div>
+        <button class="btn btn-small" type="button" data-copy-group="base">結果をまとめてコピー</button>
+        <p class="convert-note" style="margin-top:16px;">
+          16進数では 10〜15 を A〜F で表します。2進数を右から4桁ずつ区切ると、そのまま16進数の1桁に対応します。大きな数でも桁落ちしないよう、BigIntで計算しています。
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <div class="tool-footnote">
+    <p>単位の換算は国際的な定義にもとづいています（国際インチ、常衡オンスなど）。小数の表示は有効数字12桁で丸めているため、端数が出る場合は概算としてお使いください。</p>
+    <p>入力した数字は保存されません。ページを閉じるとリセットされます。</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>まなびの道具箱 — 学習・作業用のシンプルなWebツール集。<br>入力した内容はブラウザの中だけに保存され、外部へ送信されません。</p>
+    <nav class="footer-links" aria-label="フッター">
+      <a href="index.html#about">このサイトについて</a>
+      <a href="index.html#privacy">データの扱い</a>
+      <a href="index.html#tools">ツール一覧</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script src="assets/convert.js"></script>
+</body>
+</html>

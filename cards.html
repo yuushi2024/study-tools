@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暗記カード（フラッシュカード）｜まなびの道具箱</title>
+<meta name="description" content="表と裏をめくって覚える暗記カードです。中学英単語・理科・歴史・ことわざのサンプルつき。覚えた／もう一回で仕分けして、苦手なカードだけ復習できます。自作カードの追加や一括登録もでき、データは端末内に保存されます。">
+<meta name="theme-color" content="#f8f3e7">
+<link rel="canonical" href="https://yuushi2024.github.io/study-tools/cards.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="まなびの道具箱">
+<meta property="og:title" content="暗記カード（フラッシュカード）｜まなびの道具箱">
+<meta property="og:description" content="表と裏をめくって覚えるフラッシュカード。覚えた／もう一回で仕分け、苦手なカードだけ復習。自分でカードを追加・一括登録できます。">
+<meta property="og:url" content="https://yuushi2024.github.io/study-tools/cards.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">学</span>
+      <span class="brand-text">
+        <span class="brand-name">まなびの道具箱</span>
+        <span class="brand-sub">学習・作業用のシンプルなWebツール</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="ツール一覧">
+      <a href="index.html">ホーム</a>
+      <a href="timer.html">勉強タイマー</a>
+      <a href="counter.html">文字数カウント</a>
+      <a href="convert.html">単位・進数変換</a>
+      <a href="cards.html">暗記カード</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <p class="eyebrow">04 — 暗記カード</p>
+    <h1>めくって、仕分けて、覚える。</h1>
+    <p class="lead">表のカードをクリック（またはスペースキー）で裏返し、「覚えた」「もう一回」で仕分けます。苦手なカードだけをくり返せます。</p>
+  </div>
+
+  <div class="cards-layout">
+    <section class="panel" aria-label="カード">
+      <div class="deck-bar">
+        <label class="sr-only" for="deck-select">デッキ</label>
+        <select id="deck-select" class="deck-select"></select>
+        <label class="check">
+          <input type="checkbox" id="shuffle"> シャッフル
+        </label>
+      </div>
+
+      <div class="progress-line">
+        <span id="card-counter">0 / 0</span>
+        <span id="known-counter">覚えた 0 ／ もう一回 0</span>
+      </div>
+      <div class="meter" aria-hidden="true"><span id="deck-bar"></span></div>
+
+      <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="カードを裏返す">
+        <div class="flashcard-inner">
+          <div class="card-face front">
+            <span class="face-label">表</span>
+            <p class="face-text" id="card-front">カードを読み込んでいます…</p>
+            <span class="face-hint">クリック / スペースで裏返す</span>
+          </div>
+          <div class="card-face back">
+            <span class="face-label">裏</span>
+            <p class="face-text" id="card-back"></p>
+            <span class="face-hint">覚えたら「覚えた」、まだなら「もう一回」</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="finish-box" id="finish" hidden>
+        <strong id="finish-title">1周おわりました</strong>
+        <p id="finish-text" style="margin:6px 0 12px;"></p>
+        <div class="btn-row">
+          <button class="btn btn-small btn-primary" type="button" id="review-again">もう一回のカードだけ復習</button>
+          <button class="btn btn-small" type="button" id="start-over">最初から</button>
+        </div>
+      </div>
+
+      <div id="card-area">
+        <div class="card-actions">
+          <button class="btn btn-warn" type="button" id="again">もう一回</button>
+          <button class="btn btn-good" type="button" id="known">覚えた</button>
+        </div>
+        <div class="card-sub">
+          <button class="btn btn-small" type="button" id="flip">裏返す</button>
+          <button class="btn btn-small" type="button" id="restart">最初から</button>
+          <span><span class="keys">スペース</span> 裏返す ／ <span class="keys">A</span> もう一回 ／ <span class="keys">D</span> 覚えた</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="deck-side">
+      <h2 class="settings-title" style="margin-bottom:12px;">デッキ一覧</h2>
+      <ul class="deck-list" id="deck-list"></ul>
+      <button class="btn btn-small" type="button" id="new-deck">＋ 新しいデッキ</button>
+      <p class="mode-note">カードの追加・削除・一括登録は、下の「カードを編集する」から行えます。</p>
+    </aside>
+  </div>
+
+  <section class="panel" aria-label="カードの編集">
+    <div class="panel-head">
+      <h2 class="mark-head">カードを編集する</h2>
+      <span class="hint" id="edit-deck-name">—</span>
+    </div>
+
+    <details class="edit-panel" open>
+      <summary>このデッキのカード一覧（<span id="edit-count">0</span>枚）</summary>
+      <div class="edit-body">
+        <table class="card-table">
+          <thead>
+            <tr><th scope="col">表（問題）</th><th scope="col">裏（答え）</th><th scope="col"><span class="sr-only">削除</span></th></tr>
+          </thead>
+          <tbody id="card-rows"></tbody>
+        </table>
+
+        <div class="add-row">
+          <label class="sr-only" for="new-front">表（問題）</label>
+          <input id="new-front" type="text" placeholder="表（問題）" autocomplete="off">
+          <label class="sr-only" for="new-back">裏（答え）</label>
+          <input id="new-back" type="text" placeholder="裏（答え）" autocomplete="off">
+          <button class="btn btn-small btn-primary" type="button" id="add-card">追加</button>
+        </div>
+
+        <label for="bulk" style="font-size:13px; color:var(--ink-soft);">まとめて登録（1行に1枚。カンマ・タブ・読点のどれでも区切れます）</label>
+        <textarea id="bulk" class="bulk-area" spellcheck="false" placeholder="apple,りんご&#10;banana,バナナ&#10;cherry	さくらんぼ"></textarea>
+        <div class="form-row" style="margin-top:8px;">
+          <button class="btn btn-small btn-primary" type="button" id="bulk-add">まとめて追加</button>
+          <button class="btn btn-small" type="button" id="reset-samples">サンプルを戻す</button>
+        </div>
+        <p class="help-text">「サンプルを戻す」は、いまのデッキをすべて消して最初の4デッキに戻します。自作のデッキは消えるので注意してください。</p>
+
+        <div class="form-row" style="margin-top:18px;">
+          <label class="sr-only" for="deck-name">デッキ名</label>
+          <input id="deck-name" type="text" placeholder="デッキ名" autocomplete="off">
+          <button class="btn btn-small" type="button" id="rename-deck">名前を変更</button>
+        </div>
+        <button class="btn btn-small" type="button" id="delete-deck" style="color:var(--vermilion); border-color:#dcc3b8;">このデッキを削除</button>
+      </div>
+    </details>
+  </section>
+
+  <div class="tool-footnote">
+    <p>カードとデッキは、このブラウザのlocalStorageに保存されます。ページを閉じても残りますが、学習の進み具合（何枚目まで進んだか）は閉じるとリセットされます。</p>
+    <p>サンプルの内容は中学レベルの基礎をまとめたものです。歴史の年号などは諸説あるため、教科書の記述を優先してください。</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>まなびの道具箱 — 学習・作業用のシンプルなWebツール集。<br>入力した内容はブラウザの中だけに保存され、外部へ送信されません。</p>
+    <nav class="footer-links" aria-label="フッター">
+      <a href="index.html#about">このサイトについて</a>
+      <a href="index.html#privacy">データの扱い</a>
+      <a href="index.html#tools">ツール一覧</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script src="assets/cards.js"></script>
+</body>
+</html>
